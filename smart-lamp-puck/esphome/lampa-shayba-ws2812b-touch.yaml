@@ -1,0 +1,135 @@
+# Умная лампа-шайба Олега: ESP32-C3 SuperMini + адресная лента WS2812B 5 В
+# + сенсорная кнопка TTP223 в основании лампы (не в шайбе: шайба внутри абажура).
+#
+# Управление одной сенсорной кнопкой:
+#   короткое касание        — включить / выключить (плавно, за 1 секунду)
+#   двойное касание         — следующий эффект по кругу:
+#                             обычный свет -> Восход -> Закат -> Радуга -> Свеча
+#   долгое касание (>0,6 с) — яркость по кругу 30% -> 60% -> 100%
+# Восход: за 60 секунд от тёмно-красного через оранжевый к тёплому белому.
+# Закат:  за 60 секунд от тёплого белого к тусклому красному.
+#
+# Подключение TTP223: VCC -> 3.3V ESP, GND -> GND, OUT -> GPIO5.
+# Лента WS2812B 60 диодов/м, кольцо 8 диодов, DIN -> GPIO4, +5V/GND от USB.
+# Транзисторы не нужны.
+# Перед прошивкой вписать свои Wi-Fi в secrets.yaml ESPHome:
+# wifi_ssid / wifi_password.
+
+esphome:
+  name: lampa-shayba
+  friendly_name: Лампа-шайба
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Lampa-Shayba Fallback"
+
+captive_portal:
+
+globals:
+  - id: effect_index
+    type: int
+    initial_value: '0'
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: lampa
+    name: "Лампа-шайба"
+    pin: GPIO4
+    num_leds: 8
+    rgb_order: GRB
+    chipset: WS2812
+    default_transition_length: 1s
+    restore_mode: RESTORE_DEFAULT_OFF
+    effects:
+      - addressable_lambda:
+          name: "Восход"
+          update_interval: 100ms
+          lambda: |-
+            static uint32_t start = 0;
+            if (initial_run) start = millis();
+            float t = (millis() - start) / 60000.0f;
+            if (t > 1.0f) t = 1.0f;
+            float r = 0.25f + 0.75f * t;
+            float g = 0.03f + 0.72f * t * t;
+            float b = 0.45f * t * t * t;
+            it.all() = Color((uint8_t)(r * 255), (uint8_t)(g * 255), (uint8_t)(b * 255));
+      - addressable_lambda:
+          name: "Закат"
+          update_interval: 100ms
+          lambda: |-
+            static uint32_t start = 0;
+            if (initial_run) start = millis();
+            float t = (millis() - start) / 60000.0f;
+            if (t > 1.0f) t = 1.0f;
+            float u = 1.0f - t;
+            float r = 0.15f + 0.85f * u;
+            float g = 0.75f * u * u;
+            float b = 0.45f * u * u * u;
+            it.all() = Color((uint8_t)(r * 255), (uint8_t)(g * 255), (uint8_t)(b * 255));
+      - addressable_rainbow:
+          name: "Радуга"
+          speed: 10
+          width: 16
+      - addressable_flicker:
+          name: "Свеча"
+          update_interval: 16ms
+          intensity: 1.5%
+
+binary_sensor:
+  - platform: gpio
+    id: touch_button
+    name: "Сенсорная кнопка лампы"
+    pin:
+      number: GPIO5
+      mode:
+        input: true
+        pulldown: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 30ms
+    on_multi_click:
+      # Двойное касание: следующий эффект по кругу
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at most 0.35s
+          - ON for at most 0.5s
+          - OFF for at least 0.1s
+        then:
+          - light.turn_on:
+              id: lampa
+              effect: !lambda |-
+                static const char* names[] = {"None", "Восход", "Закат", "Радуга", "Свеча"};
+                id(effect_index) = (id(effect_index) + 1) % 5;
+                return std::string(names[id(effect_index)]);
+      # Короткое касание: включить / выключить.
+      # OFF at least 0.4s нужен, чтобы двойное касание не срабатывало как одиночное.
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at least 0.4s
+        then:
+          - light.toggle: lampa
+      # Долгое касание: яркость по кругу 30% -> 60% -> 100% -> 30%
+      - timing:
+          - ON for at least 0.6s
+        then:
+          - light.turn_on:
+              id: lampa
+              brightness: !lambda |-
+                float b = id(lampa).current_values.get_brightness();
+                if (!id(lampa).current_values.is_on() || b >= 0.95f) return 0.30f;
+                if (b < 0.45f) return 0.60f;
+                return 1.00f;

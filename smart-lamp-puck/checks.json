@@ -1,0 +1,47 @@
+{
+ "bottom_watertight": true,
+ "bottom_extents": [
+  59.0,
+  59.0,
+  10.0
+ ],
+ "platform_watertight": true,
+ "platform_extents": [
+  59.0,
+  59.0,
+  7.0
+ ],
+ "lid_watertight": true,
+ "lid_extents": [
+  59.0,
+  59.0,
+  4.6
+ ],
+ "assembled": "Ø59x17 (bottom10 + platform flange4 above rim + lid3)",
+ "intersection_bottom_platform_mm3": 0.0,
+ "intersection_platform_lid_mm3": 0.0,
+ "intersection_bottom_lid_mm3": 0.0,
+ "intersection_strip_platform_mm3": 0.0,
+ "intersection_strip_lid_mm3": 0.0,
+ "latch_platform_max_r_mm": 27.65,
+ "latch_platform_mating_wall_r_mm": 27.5,
+ "latch_platform_interference_mm": 0.15,
+ "latch_lid_max_r_mm": 28.55,
+ "latch_lid_mating_wall_r_mm": 28.4,
+ "latch_lid_interference_mm": 0.15,
+ "latch_chamfer_deg": 45,
+ "groove_width_mm": 11.5,
+ "strip_width_mm": 10.0,
+ "groove_clearance_mm": 1.5,
+ "groove_depth_mm": 2.4,
+ "diffuser_thickness_mm": 1.0,
+ "strip_top_z": 13.6,
+ "diffuser_underside_z": 16.0,
+ "air_gap_mm": 2.4,
+ "strip_ring_length_mm": 128.8,
+ "intersection_esp_bottom_mm3": 0.0,
+ "intersection_usb_bottom_mm3": 0.0,
+ "intersection_esp_platform_mm3": 0.0,
+ "intersection_cable_power_bottom_mm3": 18.8988,
+ "intersection_cable_button_bottom_mm3": 18.8988
+}
