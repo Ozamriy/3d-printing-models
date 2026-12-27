@@ -4,6 +4,10 @@
 
 **Printer / Принтер: Anycubic Kobra X** (0.4 mm nozzle, ACE Gen2, four PTFE tubes).
 
+> ⭐ **Ready-made kit 2 + 2 on one plate for the Anycubic Kobra X — download and print, no need to assemble anything yourself. An excellent kit, verified on my printer on 2026-12-27.**
+>
+> ⭐ **Готовый комплект 2 + 2 одним столом для Anycubic Kobra X — скачал и печатай, соединять самим не надо. Отличный комплект, проверен на моём принтере 27.12.2026.**
+
 Gold clips that keep the four PTFE filament tubes of the **Anycubic Kobra X** tidy on their way from the top spool holders to the printhead: two curved fan-shaped guide clips up top and two small cross holders closer to the printhead. Printed, fitted and tested on 2026-12-27 — the tubes stay in order and no longer tangle.
 
 Золотые зажимчики, которые держат в порядке четыре PTFE-трубочки филамента принтера **Anycubic Kobra X** на пути от верхних держателей катушек к печатающей головке: два изогнутых веерных зажима сверху и две маленькие крестовины ближе к головке. Напечатано, установлено и проверено 27.12.2026 — трубочки идут ровно и не путаются.
