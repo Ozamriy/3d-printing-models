@@ -23,6 +23,21 @@ All four parts were printed together on **one plate** / Все четыре де
 | 2 | Curved 4-slot guide clip / Изогнутый зажим на 4 трубочки | 59.6 × 15.3 × 7.2 mm | [Anycubic Kobra X 4-Slots PTFE Guide Clip](https://makerworld.com/en/models/2867330-anycubic-kobra-x-4-slots-ptfe-guide-clip) by **MDD Studio** |
 | 2 | Cross holder / Крестовина-держатель | 16.4 × 17.0 × 7.0 mm | [Kobra X PTFE Holder](https://makerworld.com/en/models/2714890-kobra-x-ptfe-holder) by **FTENERGY** |
 
+## Ready-made kit — download and print / Готовый комплект — скачал и печатай
+
+No need to assemble the plate yourself: the whole 2 + 2 kit is already laid out on **one plate** for the **Anycubic Kobra X**. Just download and print.
+
+Не надо соединять самому: весь комплект 2 + 2 уже расставлен на **одном столе** для **Anycubic Kobra X**. Скачал и печатай.
+
+| File / Файл | What it is / Что это |
+|---|---|
+| [`ptfe_clips_kobra_x_plate_2plus2.gcode`](ptfe_clips_kobra_x_plate_2plus2.gcode) | Ready-to-print G-code, sliced for Kobra X, gold PLA in ACE slot 4, 36 layers, 8.2 g, ~38 min / Готовый G-code для Kobra X, золотой PLA в слоте ACE 4, 36 слоёв, 8,2 г, ~38 минут |
+| [`ptfe_clips_kobra_x_plate_2plus2.stl`](ptfe_clips_kobra_x_plate_2plus2.stl) | Same plate as STL — re-slice it for your own filament / Тот же стол в STL — пересрежьте под свой пластик |
+
+The G-code prints from **ACE slot 4** — put your PLA there (mine was gold), or re-slice the STL for another slot or material. Tree supports are included in the G-code; when re-slicing, turn tree supports on.
+
+G-code печатает из **слота ACE 4** — поставьте туда свой PLA (у меня был золотой) или пересрежьте STL под другой слот или пластик. Древовидные поддержки в G-code уже включены; при пересрезке включите их тоже.
+
 ## Print settings used / Параметры печати
 
 - **Printer: Anycubic Kobra X**, 0.4 mm nozzle
@@ -51,6 +66,6 @@ The clip designs are **not mine** — full credit to their authors:
 - Curved guide clip: [Anycubic Kobra X 4-Slots PTFE Guide Clip](https://makerworld.com/en/models/2867330-anycubic-kobra-x-4-slots-ptfe-guide-clip) by **MDD Studio** (MakerWorld)
 - Cross holder: [Kobra X PTFE Holder](https://makerworld.com/en/models/2714890-kobra-x-ptfe-holder) by **FTENERGY** (MakerWorld)
 
-Both models are published under the MakerWorld **Standard Digital File License**, which does not allow redistributing the model files. That is why this folder contains only my photos, print settings and links — please download the models from the authors' pages above and slice your own plate (2 + 2 on one plate works great).
+The plate files in this folder (G-code and STL) are my own assembled 2 + 2 kit, shared so you don't have to lay out the plate yourself. The clip designs themselves belong to their authors — please visit their MakerWorld pages above, give them a like or a boost, and check the license there before any commercial use.
 
-Дизайн зажимчиков **не мой** — вся благодарность авторам по ссылкам выше. Обе модели опубликованы под лицензией MakerWorld **Standard Digital File License**, которая запрещает распространять файлы моделей. Поэтому в этой папке только мои фото, параметры печати и ссылки — скачайте модели со страниц авторов и нарежьте свой стол (2 + 2 на одном столе отлично помещаются).
+Файлы стола в этой папке (G-code и STL) — мой собранный комплект 2 + 2, выложен, чтобы вам не пришлось расставлять стол самим. Сами дизайны зажимчиков принадлежат их авторам — зайдите на их страницы MakerWorld по ссылкам выше, поставьте лайк или буст и проверьте лицензию перед любым коммерческим использованием.
