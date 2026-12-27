@@ -38,7 +38,11 @@ All four parts were printed together on **one plate** / Все четыре де
 
 ✅ Printed in gold PLA, fitted on the printer and tested on 2026-12-27. Both clip types snap onto the standard 4 mm PTFE tubes of the Kobra X and hold them in a neat bundle.
 
+⭐ **Verdict: an excellent kit!** The two curved clips and two cross holders together keep all four tubes running straight and untangled from the spools down to the printhead. Verified on my own Anycubic Kobra X on 2026-12-27 — highly recommended.
+
 ✅ Напечатано золотым PLA, установлено на принтер и проверено 27.12.2026. Оба вида зажимчиков защёлкиваются на стандартные трубочки 4 мм Kobra X и держат их аккуратным пучком.
+
+⭐ **Оценка: отличный комплект!** Два изогнутых зажима и две крестовины вместе держат все четыре трубочки ровно, и они не путаются на пути от катушек к печатающей головке. Проверено на моём Anycubic Kobra X 27.12.2026 — очень рекомендую.
 
 ## Credits and license / Авторы и лицензия
 
