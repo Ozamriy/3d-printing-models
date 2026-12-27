@@ -6,6 +6,14 @@ Personal 3D printing projects by **Oleh Zamrii**, designed, tested and printed o
 
 ## Projects / Проекты
 
+### PTFE Tube Clips for Anycubic Kobra X — зажимчики трубочек
+
+![PTFE Tube Clips for Anycubic Kobra X](ptfe-clips-kobra-x/preview.svg)
+
+Gold clips for the four PTFE filament tubes of the **Anycubic Kobra X**: two curved guide clips and two cross holders, printed together on one plate in gold PLA, fitted and tested. Original designs by MDD Studio and FTENERGY on MakerWorld — photos, settings and links inside.
+
+[Open project →](ptfe-clips-kobra-x/)
+
 ### Smart Lamp Puck v5b — умная лампа-шайба
 
 ![Smart Lamp Puck v5b](smart-lamp-puck/preview.svg)
